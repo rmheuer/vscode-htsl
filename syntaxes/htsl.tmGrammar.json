@@ -1,0 +1,102 @@
+{
+  "scopeName": "source.htsl",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#actions" },
+    { "include": "#control_actions" },
+    { "include": "#deprecated_actions" },
+    { "include": "#operators" },
+    { "include": "#quoted_string" },
+    { "include": "#placeholder_string" },
+    { "include": "#constants" },
+    { "include": "#number" },
+    {
+      "name": "punctuation.block.htsl",
+      "match": "\\{|\\}"
+    },
+    {
+      "patterns": [
+        {
+          "begin": "\\(",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.group.htsl"
+            }
+          },
+          "end": "\\)",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.group.htsl"
+            }
+          },
+          "patterns": [
+            { "include": "#conditions" },
+            { "include": "#deprecated_conditions" },
+            { "include": "#operators" },
+            { "include": "#quoted_string" },
+            { "include": "#placeholder_string" },
+            { "include": "#constants" },
+            { "include": "#number" },
+            { 
+              "name": "punctuation.separator.htsl",
+              "match": ","
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "variable.other.readwrite.htsl",
+      "match": "[^ ]+"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.double-slash.htsl",
+      "begin": "//",
+      "end": "$"
+    },
+    "actions": {
+      "name": "support.function.action.htsl",
+      "match": "(applyLayout|applyPotion|cancelEvent|globalvar|changeHealth|hungerLevel|maxHealth|changePlayerGroup|changeGroup|var|teamvar|clearEffects|closeMenu|actionBar|displayMenu|title|enchant|exit|failParkour|fullHeal|xpLevel|giveItem|kill|parkCheck|pause|sound|removeItem|resetInventory|chat|lobby|compassTarget|gamemode|setTeam|tp|function|consumeItem|dropItem|changeVelocity|launchTarget|playerWeather|playerTime|displayNametag)\\b"
+    },
+    "control_actions": {
+      "name": "keyword.control.action.htsl",
+      "match": "(if|else|and|or|random|loop|define)\\b"
+    },
+    "deprecated_actions": {
+      "name": "invalid.deprecated.action.htsl",
+      "match": "(balanceTeam|globalstat|stat|teamstat|houseSpawn)\\b"
+    },
+    "conditions": {
+      "name": "support.function.condition.htsl",
+      "match": "(blockType|damageAmount|damageCause|doingParkour|fishingEnv|globalvar|hasItem|hasPotion|isItem|isSneaking|maxHealth|placeholder|isFlying|health|hunger|var|portal|canPvp|gamemode|hasGroup|inGroup|hasPermission|hasTeam|inTeam|teamvar|inRegion)\\b"
+    },
+    "deprecated_conditions": {
+      "name": "invalid.deprecated.condition.htsl",
+      "match": "(stat|globalstat|teamstat)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.htsl",
+      "match": "=|\\+=|-=|\\*=|/=|&=|\\|=|\\^=|<<=|>>=|>>>=|>|>=|==|<=|<"
+    },
+    "quoted_string": {
+      "name": "string.quoted.double.htsl",
+      "begin": "\"",
+      "end": "\""
+    },
+    "placeholder_string": {
+      "name": "string.interpolated.placeholder.htsl",
+      "begin": "%",
+      "end": "%"
+    },
+    "constants": {
+      "name": "constant.language.htsl",
+      "match": "(null|true|false)\\b"
+    },
+    "number": {
+      "name": "constant.language.htsl",
+      "match": "[+-]?((\\d+)|(\\d*\\.\\d+))"
+    }
+  }
+}
