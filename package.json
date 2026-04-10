@@ -3,6 +3,10 @@
   "displayName": "htsl-language",
   "description": "",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/rmheuer/vscode-htsl.git"
+  },
   "engines": {
     "vscode": "^1.115.0"
   },
